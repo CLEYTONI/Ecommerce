@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Loja</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f5f5f5;
+            padding:40px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        button{
+            display:block;
+            margin:auto;
+            margin-bottom:30px;
+            padding:12px 30px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        #produtos{
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            border-radius:10px;
+            padding:20px;
+            box-shadow:0 2px 10px rgba(0,0,0,.15);
+        }
+
+        .card h2{
+            color:#2563eb;
+            margin-bottom:15px;
+        }
+
+        .preco{
+            color:green;
+            font-size:22px;
+            font-weight:bold;
+            margin-top:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>E-Commerce</h1>
+
+<button onclick="listarProdutos()">
+Carregar Produtos
+</button>
+
+<div id="produtos"></div>
+
+<script>
+
+async function listarProdutos(){
+
+    try{
+
+        console.log("Chamando API...");
+
+        const resposta = await fetch("https://localhost:7042/produtos");
+
+        console.log(resposta);
+
+        const lista = await resposta.json();
+
+        console.log(lista);
+
+        const div = document.getElementById("produtos");
+
+        div.innerHTML="";
+
+        lista.forEach(produto=>{
+
+            div.innerHTML +=`
+
+            <div class="card">
+
+                <h2>${produto.nome}</h2>
+
+                <p><b>ID:</b> ${produto.id}</p>
+
+                <p><b>Categoria:</b> ${produto.categoria}</p>
+
+                <p><b>Quantidade:</b> ${produto.quantidadeEstoque}</p>
+
+                <p class="preco">
+                    R$ ${produto.preco}
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+    catch(erro){
+
+        console.error("ERRO COMPLETO:", erro);
+        alert(erro.message);
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
